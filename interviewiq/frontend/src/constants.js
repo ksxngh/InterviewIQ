@@ -1,6 +1,7 @@
 export const COMPANIES = ["Google", "Amazon", "Meta", "Apple", "Microsoft", "Netflix"];
 export const DIFFICULTIES = ["Easy", "Medium", "Hard"];
 export const LANGUAGES = ["python", "javascript", "java", "cpp"];
+export const QUESTIONTYPE = ["DSA", "System Design"];
 export const LANGUAGE_LABELS = {
   python: "Python",
   javascript: "JavaScript",

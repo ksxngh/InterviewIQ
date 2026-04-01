@@ -1,11 +1,12 @@
 const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8000";
+
 async function apiFetch(path, options = {}) {
   const { headers: extraHeaders, ...restOptions } = options;
 
   const res = await fetch(`${BASE_URL}${path}`, {
     headers: {
       "Content-Type": "application/json",
-      ...extraHeaders,  // merge any extra headers without clobbering Content-Type
+      ...extraHeaders,
     },
     ...restOptions,
   });
@@ -15,10 +16,14 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
-export async function generateProblems(company, difficulty) {
+export async function generateProblems(company, difficulty, questionType) {
   const data = await apiFetch("/generate-problems", {
     method: "POST",
-    body: JSON.stringify({ company, difficulty }),
+    body: JSON.stringify({
+      company,
+      difficulty,
+      question_type: questionType,
+    }),
   });
   return data.problems;
 }

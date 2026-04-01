@@ -13,18 +13,29 @@ client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 def generate_problems():
     data = request.get_json()
 
-    # Guard: if body is missing or not valid JSON, return a clear 400
     if not data:
         return jsonify({"error": "Request body is missing or not valid JSON"}), 400
 
     company = data.get("company", "Google")
     difficulty = data.get("difficulty", "Medium")
+    question_type = data.get("question_type", "DSA")
+
+    VALID_DIFFICULTIES = {"Easy", "Medium", "Hard"}
+    VALID_QUESTION_TYPES = {"DSA", "System Design"}
+
+    if difficulty not in VALID_DIFFICULTIES:
+        return jsonify({"error": "Invalid difficulty"}), 400
+
+    if question_type not in VALID_QUESTION_TYPES:
+        return jsonify({"error": "Invalid question_type"}), 400
 
     topics = get_topics_for_company(company)
     topics_str = ", ".join(topics)
 
-    prompt = f"""Generate 3 technical interview problems similar to ones asked at {company} interviews.
+    if question_type == "DSA":
+        prompt = f"""Generate 3 technical interview problems similar to ones asked at {company} interviews.
 Difficulty: {difficulty}
+Focus strictly on DSA-style problems.
 {company} commonly focuses on these topics: {topics_str}
 
 Return ONLY a valid JSON array (no markdown, no explanation) with exactly this structure:
@@ -39,6 +50,22 @@ Return ONLY a valid JSON array (no markdown, no explanation) with exactly this s
     "topic": "primary topic tag",
     "time_complexity_hint": "O(n)",
     "space_complexity_hint": "O(1)"
+  }}
+]"""
+    else:
+        prompt = f"""Generate 3 system design interview questions similar to ones asked at {company}.
+Difficulty: {difficulty}
+
+Return ONLY a valid JSON array (no markdown, no explanation) with exactly this structure:
+[
+  {{
+    "title": "System Design Question",
+    "description": "Describe a real-world system to design in 2-3 sentences",
+    "examples": [],
+    "constraints": ["scalability", "availability", "consistency"],
+    "topic": "system design",
+    "time_complexity_hint": "",
+    "space_complexity_hint": ""
   }}
 ]"""
 
@@ -56,11 +83,9 @@ Return ONLY a valid JSON array (no markdown, no explanation) with exactly this s
         )
 
         raw = response.choices[0].message.content.strip()
-        # Strip markdown fences if present
         raw = raw.replace("```json", "").replace("```", "").strip()
         problems = json.loads(raw)
 
-        # Persist problems to DB
         conn = get_db()
         cursor = conn.cursor()
         saved_problems = []
