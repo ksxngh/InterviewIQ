@@ -8,7 +8,7 @@
 
 InterviewIQ is a full-stack mock interview platform that:
 
-- **Generates** company-specific coding problems (Google, Amazon, Meta, Apple, Microsoft, Netflix) using GPT-4o
+- **Generates** company-specific coding and systems design problems (Google, Amazon, Meta, Apple, Microsoft, Netflix) using GPT-4o
 - **Provides** a VS Code-style Monaco editor with a 45-minute countdown timer
 - **Delivers** structured AI feedback scoring correctness, time/space complexity, edge cases, and optimizations
 - **Tracks** your progress by company, difficulty, and topic with an Interview Readiness Score
@@ -62,7 +62,7 @@ interviewiq/
 | Frontend  | React 18, React Router v6   |
 | Editor    | Monaco Editor (@monaco-editor/react) |
 | Backend   | Python 3.11, Flask 3        |
-| AI        | OpenAI GPT-4o               |
+| AI        | llama 3.3                   |
 | Database  | SQLite (via sqlite3)        |
 | Deploy FE | Vercel                      |
 | Deploy BE | Render                      |
