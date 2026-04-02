@@ -1,10 +1,11 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from flask import Flask, request, jsonify
 from database import init_db
 from routes.generate import generate_bp
 from routes.feedback import feedback_bp
 from routes.progress import progress_bp
-from dotenv import load_dotenv
-load_dotenv()
  
 app = Flask(__name__)
  
